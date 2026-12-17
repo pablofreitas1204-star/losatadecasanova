@@ -23,7 +23,7 @@
     .hero-copy{max-width:620px;margin:20px auto;color:#c8c8c8;font-size:1.05rem}
     .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
     .btn{border:1px solid #777;background:#eee;color:#111;padding:13px 20px;border-radius:999px;font-weight:700;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;transition:.2s}
-    .btn:hover{transform:translateY(-2px);background:#fff}.btn.secondary{background:transparent;color:#eee;border-color:#555}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .btn:hover{transform:translateY(-2px);background:#fff}.btn.secondary{background:transparent;color:#eee;border-color:#555}.btn.danger{background:#8f2424;color:#fff;border-color:#b84444}.btn.danger:hover{background:#a82b2b}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
     section{padding:64px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0}.section-head p{color:var(--muted);margin:0}
     .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}.detail{background:#181818;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}.detail strong{display:block;margin:7px 0}.detail small{color:var(--muted)}
     .sponsor{background:linear-gradient(145deg,#222,#171717);border:1px solid #4a4a4a;border-radius:18px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
@@ -40,7 +40,7 @@
     .gift-media{position:relative;overflow:hidden;background:#292929}
     .gift img{width:100%;height:190px;object-fit:cover;display:block;transition:.25s}
     .gift.is-reserved img{filter:grayscale(65%) brightness(.65)}
-    .ribbon{position:absolute;top:16px;right:-34px;background:#8f2424;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 38px;transform:rotate(35deg);box-shadow:0 4px 12px #0008;pointer-events:none;border-top:1px solid #ff9d9d55;border-bottom:1px solid #ff9d9d55}
+    .ribbon{position:absolute;top:16px;right:-34px;background:#8f2424;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 38px;transform:rotate(35deg);box-shadow:0 4px 12px #0008;pointer-events:none;border-top:1px solid #ff9d9d55;border-bottom:1px solid #ff9d9d55;z-index:2}
     .gift-body{padding:17px;display:flex;flex-direction:column;gap:9px;flex:1}.gift h3{font-size:1.35rem;margin:0}.gift p{margin:0;color:var(--muted);font-size:.9rem;min-height:42px}.gift-bottom{margin-top:auto}.tag{display:inline-block;border:1px solid #555;border-radius:99px;padding:4px 9px;font-size:.75rem;color:#ddd}.reserved{color:#ffd1d1;border-color:#815151}.chosen{font-size:.84rem;color:#d8d8d8;margin-top:6px}.gift .btn{width:100%;margin-top:12px;padding:11px}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed #444;border-radius:16px}
     .rsvp{background:#191919;border:1px solid #383838;border-radius:22px;padding:28px;max-width:680px;margin:auto}.rsvp p{color:var(--muted)}.field{margin:14px 0}.field label{display:block;margin-bottom:7px;font-size:.9rem;color:#ddd}.field select{appearance:auto}.rsvp .btn{width:100%;margin-top:8px}
     footer{text-align:center;padding:35px 0 55px;color:#888;border-top:1px solid #292929}.footer-names{font-family:"Playfair Display",serif;color:#ddd;font-size:1.5rem}
@@ -73,17 +73,17 @@
 
         <div class="sponsor" id="sponsorBox">
           <div class="sponsor-info">
-            <img class="sponsor-logo" id="sponsorLogo" src="logo-patrocinador.png" alt="Logo do patrocinador" onerror="this.src='https://placehold.co/200x200/ffffff/111111?text=LOGO'">
+            <img class="sponsor-logo" id="sponsorLogo" src="logotipo.png" alt="Logo do patrocinador" onerror="this.src='https://placehold.co/200x200/ffffff/111111?text=LOGO'">
             <div class="sponsor-copy">
               <span class="sponsor-badge">🏷️ Desconto exclusivo para convidados</span>
-              <h3 id="sponsorName">novo lare </h3>
+              <h3 id="sponsorName">Loja Parceira</h3>
               <p id="sponsorText">Comprando o presente diretamente com nosso patrocinador, você garante desconto exclusivo informando que é convidado do Chá de Casa Nova de Pablo & Camilli!</p>
             </div>
           </div>
           <a class="btn" id="sponsorBtn" href="#" target="_blank" rel="noopener">Comprar com desconto</a>
         </div>
 
-        <div class="notice">Ao reservar, seu nome ficará visível para os outros convidados, evitando presentes repetidos. As reservas são compartilhadas quando o Supabase estiver configurado.</div>
+        <div class="notice">Ao reservar, seu nome e uma faixa vermelha ficarão visíveis para os outros convidados, evitando presentes repetidos.</div>
         <div class="toolbar">
           <input id="search" type="search" placeholder="Buscar presente...">
           <select id="filter"><option value="all">Todos os presentes</option><option value="available">Disponíveis</option><option value="reserved">Já escolhidos</option></select>
@@ -121,36 +121,40 @@
 
 <script>
 const CONFIG = {
-  supabaseUrl: "COLE_AQUI_SUA_SUPABASE_URL",
-  supabaseAnonKey: "COLE_AQUI_SUA_CHAVE_ANON_PUBLIC",
-  eventDate: "",
-  eventTime: "",
+  supabaseUrl: "https://gzlyehdjjbsvojfpkzvr.supabase.co",
+  supabaseAnonKey: "sb_publishable_rVA0Q76Ki3K0wxYwOV0_GA_JFmEg-vC",
   eventPlace: "Piabetá - Magé/RJ",
   eventAddress: "Endereço a confirmar",
   whatsapp: "5521990779867",
 
-  sponsorName: "NOVO LARE",
+  sponsorName: "Nome da Loja Parceira",
   sponsorLogo: "logotipo.png",
   sponsorText: "Comprando o presente diretamente com nosso patrocinador, você garante desconto exclusivo informando que é convidado do Chá de Casa Nova de Pablo & Camilli!",
   sponsorLink: "https://www.novolare.com.br/"
 };
 
-/* COMO MARCAR UM ITEM COMO RESERVADO:
-   Mude reserved: false para reserved: true no item que desejar.
-*/
 const INITIAL_GIFTS = [
   {id:"microondas",name:"Micro-ondas",description:"R$ 636,00 ou até 12x de R$ 53,00 sem juros no Cartão de Crédito.",image:"micro+ondas+philco+20l+pmo24e+espelhado+pintura+limpa+facil+1100w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
   {id:"air-fryer",name:"Air fryer",description:"R$ 299,00 ou até 5x de R$ 59,80 sem juros no Cartão de Crédito.",image:"air+fryer+fritadeira+eletrica+multi+go256+10l+forno+preta+1500w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
   {id:"liquidificador",name:"Multiprocessador Com Liquidificador E Espremedor",description:"R$ 319,00 ou até 5x de R$ 63,80 sem juros no Cartão de Crédito.",image:"multiprocessador+com+liquidificador+e+espremedor+philco+pmp1500p+turbo+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
   {id:"cafeteira",name:"Cafeteira",description:"R$ 281,00 ou até 5x de R$ 56,20 sem juros no Cartão de Crédito.",image:"cafeteira+eletrica+mondial+dolce+arome+18+xicaras+550w+c+30+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
-  {id:"Panela Elétrica de Pressão",name:"Panela Elétrica de Pressão",description:"R$ 281,00 ou até 5x de R$ 56,20 sem juros no Cartão de Crédito.",image:"panela+eletrica+de+pressao+midea+4+litros+multifuncional+ppm41+800w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
-  {id:"Grill e Sanduicheira",name:"Grill e Sanduicheira",description:"R$ 142,00 ou até 5x de R$ 28,40 sem juros no Cartão de Crédito.",image:"grill+e+sanduicheira+britania+press+antiaderente+chapa+ondulada+e+lisa+850w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
-  {id:"Ventilador de Coluna",name:"Ventilador de Coluna",description:"R$ 243,00 ou até 12x de R$ 20,25 sem juros no Cartão de Crédito.",image:"ventilador+de+coluna+britania+40cm+bvc41a+preto+160w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
-  {id:"Ferro de Passar",name:"Ferro de Passar",description:"R$ 70,00 ou até 5x de R$ 14,00 sem juros no Cartão de Crédito.",image:"ferro+de+passar+a+seco+mondial+maximus+1000w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
-  {id:"Geladeira Midea 394L",name:"Geladeira Midea 394L",description:"R$ 2.510,00 ou até 12x de R$ 224,92 sem juros no Cartão de Crédito.",image:"8203+geladeira+midea+394l+mdrt533+inverter+frost+free+duplex+inox+110v-0.jpg", reserved: true, guestName: "Ana Paula", color: "Preto"},
-  {id:"Fogão 5 Bocas Electrolux",name:"Fogão 5 Bocas Electrolux",description:"R$ 2.170,00 ou até 12x de R$ 194,50 sem juros no Cartão de Crédito.",image:"fogao+5+bocas+electrolux+efficient+acend.+automatico+preto+mesa+de+vidro+bivolt-0.jpg",reserved: true, guestName: "graciano ", color: "Preto"},
-  {id:"Sofá KasaComigo Retrátil",name:"Sofá KasaComigo Retrátil",description:"R$ 2.759,00 ou até 12x de R$ 249,92 sem juros no Cartão de Crédito",image:"sofa+kasacomigo+retratil+e+reclinavel+istambul+2+50m+veludo+cinza-0.jpg", reserved: false, guestName: "Convidado", color: "Cinza"},
-  {id:"Guarda-Roupa Casal Athenas",name:"Guarda-Roupa Casal Athenas",description:"R$ 1.342,00 ou até 12x de R$ 111,83 sem juros no Cartão de Crédito",image:"guarda+roupa+casal+athenas+1.80m+3+portas+c+espelho+nature+bianchi-0.jpg", reserved: false, guestName: "Convidado", color: "Cinza"}
+  {id:"panela-eletrica-pressao",name:"Panela Elétrica de Pressão",description:"R$ 281,00 ou até 5x de R$ 56,20 sem juros no Cartão de Crédito.",image:"panela+eletrica+de+pressao+midea+4+litros+multifuncional+ppm41+800w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"grill-sanduicheira",name:"Grill e Sanduicheira",description:"R$ 142,00 ou até 5x de R$ 28,40 sem juros no Cartão de Crédito.",image:"grill+e+sanduicheira+britania+press+antiaderente+chapa+ondulada+e+lisa+850w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"ventilador-coluna",name:"Ventilador de Coluna",description:"R$ 243,00 ou até 12x de R$ 20,25 sem juros no Cartão de Crédito.",image:"ventilador+de+coluna+britania+40cm+bvc41a+preto+160w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"ferro-passar",name:"Ferro de Passar",description:"R$ 70,00 ou até 5x de R$ 14,00 sem juros no Cartão de Crédito.",image:"ferro+de+passar+a+seco+mondial+maximus+1000w+110v-0.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"geladeira-midea-394l",name:"Geladeira Midea 394L",description:"R$ 2.510,00 ou até 12x de R$ 224,92 sem juros no Cartão de Crédito.",image:"8203+geladeira+midea+394l+mdrt533+inverter+frost+free+duplex+inox+110v-0.jpg", reserved: true, guestName: "Ana Paula", color: "Preto"},
+  {id:"fogao-5-bocas-electrolux",name:"Fogão 5 Bocas Electrolux",description:"R$ 2.170,00 ou até 12x de R$ 194,50 sem juros no Cartão de Crédito.",image:"fogao+5+bocas+electrolux+efficient+acend.+automatico+preto+mesa+de+vidro+bivolt-0.jpg",reserved: true, guestName: "Graciano", color: "Preto"},
+  {id:"sofa-kasacomigo-retratil",name:"Sofá KasaComigo Retrátil",description:"R$ 2.759,00 ou até 12x de R$ 249,92 sem juros no Cartão de Crédito",image:"sofa+kasacomigo+retratil+e+reclinavel+istambul+2+50m+veludo+cinza-0.jpg", reserved: false, guestName: "Convidado", color: "Cinza"},
+  {id:"guarda-roupa-casal-athenas",name:"Guarda-Roupa Casal Athenas",description:"R$ 1.342,00 ou até 12x de R$ 111,83 sem juros no Cartão de Crédito",image:"guarda+roupa+casal+athenas+1.80m+3+portas+c+espelho+nature+bianchi-0.jpg", reserved: false, guestName: "Convidado", color: "Cinza"},
+
+  // --- NOVOS 7 OBJETOS ADICIONADOS ---
+  {id:"jogo-panelas",name:"Jogo de Panelas Antiaderente 5 Peças",description:"R$ 249,00 ou até 5x de R$ 49,80 sem juros no Cartão de Crédito.",image:"jogo-panelas.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"aspirador-po",name:"Aspirador de Pó Vertical",description:"R$ 189,00 ou até 5x de R$ 37,80 sem juros no Cartão de Crédito.",image:"aspirador-po.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"purificador-agua",name:"Purificador de Água",description:"R$ 349,00 ou até 6x de R$ 58,16 sem juros no Cartão de Crédito.",image:"purificador-agua.jpg", reserved: false, guestName: "Convidado", color: "Cinza"},
+  {id:"batedeira",name:"Batedeira Planetária",description:"R$ 279,00 ou até 5x de R$ 55,80 sem juros no Cartão de Crédito.",image:"batedeira.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"aparelho-jantar",name:"Aparelho de Jantar 20 Peças",description:"R$ 219,00 ou até 5x de R$ 43,80 sem juros no Cartão de Crédito.",image:"aparelho-jantar.jpg", reserved: false, guestName: "Convidado", color: "Cinza"},
+  {id:"faqueiro-inox",name:"Faqueiro Inox 24 Peças",description:"R$ 129,00 ou até 4x de R$ 32,25 sem juros no Cartão de Crédito.",image:"faqueiro-inox.jpg", reserved: false, guestName: "Convidado", color: "Preto"},
+  {id:"maquina-lavar",name:"Lavadora de Roupas 11kg",description:"R$ 1.799,00 ou até 12x de R$ 149,91 sem juros no Cartão de Crédito.",image:"maquina-lavar.jpg", reserved: false, guestName: "Convidado", color: "Cinza"}
 ];
 
 let db = null;
@@ -192,19 +196,37 @@ function getManualReservation(g){
   return g.reserved ? { guest_name: g.guestName || "Convidado", color: g.color || "Preto" } : null;
 }
 
+function getLocalReservation(giftId){
+  try {
+    const raw = localStorage.getItem("gift_res_" + giftId);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadGifts(){
-  // Renderiza imediatamente os itens locais antes mesmo de consultar o banco
-  gifts = INITIAL_GIFTS.map(g => ({...g, reservation: getManualReservation(g)}));
+  gifts = INITIAL_GIFTS.map(g => ({
+    ...g,
+    reservation: getManualReservation(g) || getLocalReservation(g.id) || null
+  }));
   renderGifts();
 
   if(db){
     try {
       const {data, error} = await db.from("gift_reservations").select("*");
-      if(!error && Array.isArray(data)){
-        gifts = INITIAL_GIFTS.map(g => ({
-          ...g,
-          reservation: getManualReservation(g) || data.find(r => r.gift_id === g.id) || null
-        }));
+      if(error){
+        console.error("Erro ao ler gift_reservations:", error);
+        return;
+      }
+      if(Array.isArray(data)){
+        gifts = INITIAL_GIFTS.map(g => {
+          const fromDb = data.find(r => String(r.gift_id).trim() === String(g.id).trim());
+          return {
+            ...g,
+            reservation: getManualReservation(g) || fromDb || getLocalReservation(g.id) || null
+          };
+        });
         renderGifts();
       }
     } catch (e) {
@@ -216,27 +238,58 @@ async function loadGifts(){
 function renderGifts(){
   const q = $("search").value.trim().toLowerCase();
   const filter = $("filter").value;
+
   const filtered = gifts
     .filter(g => (g.name + " " + g.description).toLowerCase().includes(q))
-    .filter(g => filter === "all" || (filter === "available" ? !g.reservation : !!g.reservation));
+    .filter(g =>
+      filter === "all" ||
+      (filter === "available" ? !g.reservation : !!g.reservation)
+    );
 
   $("giftGrid").innerHTML = filtered.length ? filtered.map(g => {
     const reserved = !!g.reservation;
+    const canCancel = reserved && !g.reserved && !!localStorage.getItem("gift_cancel_" + g.id);
+
     return `<article class="gift ${reserved ? "is-reserved" : ""}">
       <div class="gift-media">
-        <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.name)}" loading="lazy" onerror="this.src='https://placehold.co/700x450/252525/eeeeee?text=Presente'">
+        <img
+          src="${escapeHtml(g.image)}"
+          alt="${escapeHtml(g.name)}"
+          loading="lazy"
+          onerror="this.src='https://placehold.co/700x450/252525/eeeeee?text=Presente'"
+        >
         ${reserved ? `<div class="ribbon">Já reservado</div>` : ""}
       </div>
+
       <div class="gift-body">
         <h3>${escapeHtml(g.name)}</h3>
         <p>${escapeHtml(g.description)}</p>
-        <div class="gift-bottom">${reserved
-          ? `<span class="tag reserved">Já escolhido</span><div class="chosen">🎁 ${escapeHtml(g.reservation.guest_name)} · ${escapeHtml(g.reservation.color)}</div><button class="btn" disabled>Presente reservado</button>`
-          : `<span class="tag">Disponível</span><button class="btn js-reserve" type="button" data-gift-id="${escapeHtml(g.id)}">Escolher presente</button>`}
+
+        <div class="gift-bottom">
+          ${reserved
+            ? `
+              <span class="tag reserved">Já escolhido</span>
+              <div class="chosen">
+                🎁 ${escapeHtml(g.reservation.guest_name)} · ${escapeHtml(g.reservation.color)}
+              </div>
+              ${canCancel
+                ? `<button class="btn danger js-cancel" type="button" data-gift-id="${escapeHtml(g.id)}">❌ Cancelar minha reserva</button>`
+                : `<button class="btn" disabled>Presente reservado</button>`
+              }
+            `
+            : `
+              <span class="tag">Disponível</span>
+              <button class="btn js-reserve" type="button" data-gift-id="${escapeHtml(g.id)}">Escolher presente</button>
+            `
+          }
         </div>
       </div>
     </article>`;
-  }).join("") : `<div class="empty">Nenhum presente encontrado nessa busca.</div>`;
+  }).join("") : `
+    <div class="empty">
+      Nenhum presente encontrado nessa busca.
+    </div>
+  `;
 }
 
 function openReserve(id){
@@ -255,10 +308,39 @@ function closeModal(){
   selectedGift = null;
 }
 
+async function cancelReservation(giftId, btn){
+  if(!confirm("Tem certeza que deseja cancelar a sua reserva deste presente?")) return;
+
+  btn.disabled = true;
+  btn.textContent = "Cancelando...";
+
+  try {
+    if(db){
+      const {error} = await db.from("gift_reservations").delete().eq("gift_id", giftId);
+      if(error) throw error;
+    }
+
+    localStorage.removeItem("gift_cancel_" + giftId);
+    localStorage.removeItem("gift_res_" + giftId);
+    gifts = gifts.map(g => g.id === giftId ? {...g, reservation: null} : g);
+    renderGifts();
+    await loadGifts();
+  } catch (err) {
+    console.error("Erro ao cancelar reserva:", err);
+    alert("Não foi possível cancelar a reserva. Rode o SQL de permissão DELETE no Supabase.");
+    btn.disabled = false;
+    btn.textContent = "❌ Cancelar minha reserva";
+  }
+}
+
 $("giftGrid").addEventListener("click", e => {
-  const btn = e.target.closest(".js-reserve");
-  if(btn) openReserve(btn.dataset.giftId);
+  const reserveBtn = e.target.closest(".js-reserve");
+  if(reserveBtn) return openReserve(reserveBtn.dataset.giftId);
+
+  const cancelBtn = e.target.closest(".js-cancel");
+  if(cancelBtn) return cancelReservation(cancelBtn.dataset.giftId, cancelBtn);
 });
+
 $("cancelModal").addEventListener("click", closeModal);
 $("giftModal").addEventListener("click", e => { if(e.target === $("giftModal")) closeModal(); });
 $("search").addEventListener("input", renderGifts);
@@ -272,28 +354,42 @@ $("reserveForm").addEventListener("submit", async e => {
   const button = $("reserveButton");
   const status = $("reserveStatus");
   if(!name) return;
+
   button.disabled = true;
   button.textContent = "Salvando...";
   status.textContent = "";
+  status.className = "status";
+
   try{
-    if(db){
-      const {error} = await db.from("gift_reservations").insert({
-        gift_id: selectedGift.id,
-        gift_name: selectedGift.name,
-        guest_name: name,
-        color
-      });
-      if(error){
-        if(error.code === "23505") throw new Error("Alguém acabou de reservar esse presente. Atualize a lista e escolha outro.");
-        throw error;
-      }
-    } else {
-      throw new Error("A lista ainda não está conectada ao Supabase. Configure a URL, a chave pública e o schema.sql para ativar as reservas compartilhadas.");
+    if(!db){
+      throw new Error("A lista ainda não está conectada ao Supabase.");
     }
+
+    const {error} = await db.from("gift_reservations").insert({
+      gift_id: selectedGift.id,
+      gift_name: selectedGift.name,
+      guest_name: name,
+      color
+    });
+
+    if(error){
+      if(error.code === "23505") throw new Error("Alguém acabou de reservar esse presente. Atualize a lista e escolha outro.");
+      throw error;
+    }
+
+    const reservationObj = { gift_id: selectedGift.id, guest_name: name, color };
+    localStorage.setItem("gift_cancel_" + selectedGift.id, "1");
+    localStorage.setItem("gift_res_" + selectedGift.id, JSON.stringify(reservationObj));
+
+    const reservedId = selectedGift.id;
+    gifts = gifts.map(g => g.id === reservedId ? { ...g, reservation: reservationObj } : g);
+    renderGifts();
+
     status.textContent = "Reserva confirmada! Obrigado pelo carinho.";
     await loadGifts();
-    setTimeout(closeModal, 1100);
+    setTimeout(closeModal, 900);
   } catch(err){
+    console.error("Erro ao reservar:", err);
     status.textContent = err.message || "Não foi possível salvar. Tente novamente.";
     status.classList.add("error");
   } finally {
